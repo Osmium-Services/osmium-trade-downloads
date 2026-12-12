@@ -48,7 +48,10 @@ final class TradeDownloadsGrouping
         return $result;
     }
 
-    /** @param array{heading: string, order: int[]} $a */
+    /**
+     * @param array{heading: string, order: int[]} $a
+     * @param array{heading: string, order: int[]} $b
+     */
     private static function compareSections(array $a, array $b): int
     {
         $aOther = $a['order'] === [];
@@ -123,7 +126,12 @@ final class TradeDownloadsGrouping
         return $result;
     }
 
-    /** Sort numbers from the top of the tree, one level at a time (a parent before its children) */
+    /**
+     * Sort numbers from the top of the tree, one level at a time (a parent before its children)
+     *
+     * @param int[] $a
+     * @param int[] $b
+     */
     private static function compareOrder(array $a, array $b): int
     {
         foreach ($a as $level => $number) {

@@ -23,7 +23,10 @@ namespace Osmium\Services\TradeDownloads\Models;
  */
 final class TradeDownloadsClaim
 {
-    /** @param array{pageId: int, slug: string, osmium: object, data?: array} $payload */
+    /**
+     * @param array{pageId: int, slug: string, osmium: object, data?: array<string, mixed>} $payload
+     * @return array{view: string, data: array<string, mixed>}|null
+     */
     public static function page(array $payload): ?array
     {
         $isOurs = $payload['slug'] === TradeDownloadsPages::URL;
@@ -53,7 +56,11 @@ final class TradeDownloadsClaim
         ]]];
     }
 
-    /** Grouped as the trade price list is when Trade Ordering answers its layout, else by the shop's own category tree */
+    /**
+     * Grouped as the trade price list is when Trade Ordering answers its layout, else by the shop's own category tree
+     *
+     * @return array<int, array{heading: string, path: string[], products: array<int, array<string, mixed>>}>
+     */
     private static function sections(object $osmium): array
     {
         $withFiles = TradeDownloadsSource::products($osmium);

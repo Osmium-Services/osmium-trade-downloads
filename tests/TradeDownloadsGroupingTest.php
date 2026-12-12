@@ -11,11 +11,19 @@ require_once __DIR__ . '/../models/TradeDownloadsGrouping.php';
 
 final class TradeDownloadsGroupingTest extends TestCase
 {
+    /**
+     * @param array<string, mixed>|null $category
+     * @return array<string, mixed>
+     */
     private function product(string $title, ?array $category): array
     {
         return ['id' => 1, 'title' => $title, 'category' => $category];
     }
 
+    /**
+     * @param list<int> $order
+     * @return array<string, mixed>
+     */
     private function category(int $id, string $name, array $order): array
     {
         return ['id' => $id, 'name' => $name, 'path' => [$name], 'order' => $order];
