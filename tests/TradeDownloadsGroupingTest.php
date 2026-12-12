@@ -22,7 +22,7 @@ final class TradeDownloadsGroupingTest extends TestCase
 
     /**
      * @param list<int> $order
-     * @return array<string, mixed>
+     * @return array{id: int, name: string, path: list<string>, order: list<int>}
      */
     private function category(int $id, string $name, array $order): array
     {

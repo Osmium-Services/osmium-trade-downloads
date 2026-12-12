@@ -24,7 +24,7 @@ namespace Osmium\Services\TradeDownloads\Models;
 final class TradeDownloadsClaim
 {
     /**
-     * @param array{pageId: int, slug: string, osmium: object, data?: array<string, mixed>} $payload
+     * @param array{pageId: int, slug: string, osmium: \Osmium\Core\Osmium, data?: array<string, mixed>} $payload
      * @return array{view: string, data: array<string, mixed>}|null
      */
     public static function page(array $payload): ?array
@@ -60,6 +60,7 @@ final class TradeDownloadsClaim
      * Grouped as the trade price list is when Trade Ordering answers its layout, else by the shop's own category tree
      *
      * @return array<int, array{heading: string, path: string[], products: array<int, array<string, mixed>>}>
+     * @param \Osmium\Core\Osmium $osmium
      */
     private static function sections(object $osmium): array
     {
@@ -76,6 +77,7 @@ final class TradeDownloadsClaim
      *
      * @param array<int, array{heading: string, path: string[], products: array<int, array<string, mixed>>}> $sections
      * @return array<int, array{heading: string, path: string[], products: array<int, array<string, mixed>>}>
+     * @param \Osmium\Core\Osmium $osmium
      */
     private static function withImages(array $sections, object $osmium): array
     {
@@ -105,7 +107,7 @@ final class TradeDownloadsClaim
      * Answers `trade.documents.url`: the address to put a product id after to open that product's documents, for
      * another service (the trade price list) to link to without knowing this service's page.
      *
-     * @param array{osmium: object} $payload
+     * @param array{osmium: \Osmium\Core\Osmium} $payload
      */
     public static function documentsUrl(array $payload): string
     {

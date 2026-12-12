@@ -14,15 +14,24 @@ use Osmium\Core\Models\ServiceModel;
  */
 final class TradeDownloadsSource
 {
-    /** @return array{id: int, company_name: string, contact_name: string, status: string}|null null when nobody is logged in */
+    /**
+     * @return array{id: int, company_name: string, contact_name: string, status: string}|null null when nobody is logged in
+     * @param \Osmium\Core\Osmium $osmium
+     */
     public static function customer(object $osmium): ?array
     {
         $customer = self::hooks($osmium)->handle(event: 'trade.customer.current', payload: ['osmium' => $osmium]);
 
-        return \is_array($customer) ? $customer : null;
+        if (!\is_array($customer)) return null;
+
+        /** @var array{id: int, company_name: string, contact_name: string, status: string} $customer */
+        return $customer;
     }
 
-    /** @return array<int, array<string, mixed>> products that have documents or images, as the shop describes them */
+    /**
+     * @return array<int, array<string, mixed>> products that have documents or images, as the shop describes them
+     * @param \Osmium\Core\Osmium $osmium
+     */
     public static function products(object $osmium): array
     {
         $payload = ['dataSource' => $osmium->dataSource, 'osmium' => $osmium];
@@ -31,7 +40,10 @@ final class TradeDownloadsSource
         return \is_array($products) ? $products : [];
     }
 
-    /** @return array<int, array<string, mixed>> every live product, as shop.products.list gives them */
+    /**
+     * @return array<int, array<string, mixed>> every live product, as shop.products.list gives them
+     * @param \Osmium\Core\Osmium $osmium
+     */
     public static function allProducts(object $osmium): array
     {
         $payload = ['dataSource' => $osmium->dataSource, 'osmium' => $osmium];
@@ -40,7 +52,10 @@ final class TradeDownloadsSource
         return \is_array($products) ? $products : [];
     }
 
-    /** @return array<int, array{id: int, name: string, path: string[], order: int[]}|false> category id => the section the trade price list shows it in, or false when hidden; empty when Trade Ordering is not installed */
+    /**
+     * @return array<int, array{id: int, name: string, path: string[], order: int[]}|false> category id => the section the trade price list shows it in, or false when hidden; empty when Trade Ordering is not installed
+     * @param \Osmium\Core\Osmium $osmium
+     */
     public static function categoryLayout(object $osmium): array
     {
         $layout = self::hooks($osmium)->handle(event: 'trade.category.layout', payload: ['osmium' => $osmium]);
@@ -48,6 +63,9 @@ final class TradeDownloadsSource
         return \is_array($layout) ? $layout : [];
     }
 
+    /**
+     * @param \Osmium\Core\Osmium $osmium
+     */
     private static function hooks(object $osmium): ServiceHooks
     {
         return new ServiceHooks(new ServiceLoader(new ServiceModel($osmium->dataSource)));
