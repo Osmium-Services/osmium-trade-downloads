@@ -36,6 +36,7 @@ final class TradeDownloadsZipTest extends TestCase
             ['zipFile' => $this->dir . '/a@2x.jpg', 'zipName' => 'a.jpg'],
             ['zipFile' => $this->dir . '/b.jpg', 'zipName' => 'b-extra1.jpg'],
         ]);
+        $this->assertNotNull($path);
 
         $zip = new \ZipArchive();
         $zip->open($path);
@@ -50,6 +51,7 @@ final class TradeDownloadsZipTest extends TestCase
         \file_put_contents($this->dir . '/a.jpg', 'one');
 
         $path = TradeDownloadsZip::build([['zipFile' => $this->dir . '/gone.jpg', 'zipName' => 'gone.jpg'], ['zipFile' => $this->dir . '/a.jpg', 'zipName' => 'a.jpg']]);
+        $this->assertNotNull($path);
         $zip = new \ZipArchive();
         $zip->open($path);
         $this->assertSame(1, $zip->numFiles);

@@ -16,6 +16,7 @@ final class TradeDownloadsProductTest extends TestCase
         $files = [['id' => 14, 'title' => 'SolarGo2 40W', 'brandName' => 'SolarGo2', 'name' => '40W', 'documents' => [['type' => 'datasheet']], 'images' => [['type' => 'extra', 'url' => '/e.jpg'], ['type' => 'main', 'url' => '/m.jpg']]]];
 
         $product = TradeDownloadsProduct::find($files, [], 14);
+        $this->assertNotNull($product);
 
         $this->assertSame('/m.jpg', $product['imageUrl']);
         $this->assertCount(1, $product['documents']);
@@ -27,6 +28,7 @@ final class TradeDownloadsProductTest extends TestCase
         $all = [['id' => 9, 'title' => 'Cable', 'brandName' => 'SolarGo2', 'name' => 'Cable', 'image' => '/c.jpg']];
 
         $product = TradeDownloadsProduct::find([], $all, 9);
+        $this->assertNotNull($product);
 
         $this->assertSame([], $product['documents']);
         $this->assertSame([], $product['images']);

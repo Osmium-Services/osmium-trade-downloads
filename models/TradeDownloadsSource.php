@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Osmium\Services\TradeDownloads\Models;
 
+use Osmium\Core\Library\OsmiumPDO;
 use Osmium\Core\Library\ServiceHooks;
 use Osmium\Core\Library\ServiceLoader;
 use Osmium\Core\Models\ServiceModel;
@@ -34,7 +35,7 @@ final class TradeDownloadsSource
      */
     public static function products(object $osmium): array
     {
-        $payload = ['dataSource' => $osmium->dataSource, 'osmium' => $osmium];
+        $payload = ['dataSource' => self::database($osmium), 'osmium' => $osmium];
         $products = self::hooks($osmium)->handle(event: 'shop.product.files', payload: $payload);
 
         return \is_array($products) ? $products : [];
@@ -46,7 +47,7 @@ final class TradeDownloadsSource
      */
     public static function allProducts(object $osmium): array
     {
-        $payload = ['dataSource' => $osmium->dataSource, 'osmium' => $osmium];
+        $payload = ['dataSource' => self::database($osmium), 'osmium' => $osmium];
         $products = self::hooks($osmium)->handle(event: 'shop.products.list', payload: $payload);
 
         return \is_array($products) ? $products : [];
@@ -68,6 +69,12 @@ final class TradeDownloadsSource
      */
     private static function hooks(object $osmium): ServiceHooks
     {
-        return new ServiceHooks(new ServiceLoader(new ServiceModel($osmium->dataSource)));
+        return new ServiceHooks(new ServiceLoader(new ServiceModel(self::database($osmium))));
+    }
+
+    /** @param \Osmium\Core\Osmium $osmium */
+    private static function database(object $osmium): OsmiumPDO
+    {
+        return $osmium->dataSource ?? throw new \LogicException('The service needs a database connection');
     }
 }
